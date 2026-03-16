@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gitops-nginx
+  namespace: default
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: gitops-nginx
+  template:
+    metadata:
+      labels:
+        app: gitops-nginx
+        CostCenter: IT
+    spec:
+      containers:
+      - name: nginx
+        image: public.ecr.aws/nginx/nginx
+        ports:
+        - containerPort: 80
